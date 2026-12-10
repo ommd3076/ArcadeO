@@ -1,12 +1,14 @@
-# ArcadeO V1
+# ArcadeO
 
-Private, installable arcade for exactly two people. Supports remote (two devices) and together (single device) play with server-authoritative rules and offline input pause.
+ArcadeO is an installable arcade for two players. It supports remote play on two devices and together play on one device, with server-authoritative rules and input paused while offline.
 
-## Readiness and repository hygiene
+**Status:** the app is built and verified locally on `master`. Cloudflare deployment and physical-phone certification are separate stages and are still pending.
 
-The current product is **ArcadeO**. Read [production analysis](planning/review/ARCADEO-PRODUCTION-READINESS.md) for exact current validation, cleanup measurements and deployment prerequisites. Cloudflare deployment and physical-phone certification are separate stages. The GitHub default/release branch is `master`; `main` is a historical baseline.
+## Production readiness
 
-Use `npm ci` for reproducible dependency installation. Browser/runtime evidence is generated under ignored `.local/evidence`; tracked evidence contains intentionally retained summaries and representative captures. Do not commit credentials, local databases, traces, seed SQL or compiler caches. Run `node scripts/verify-production.mjs` after `npm run build` to validate the public identity, notices, privacy boundaries and initial JavaScript budget.
+The production readiness report is in [ARCADEO-PRODUCTION-READINESS.md](planning/review/ARCADEO-PRODUCTION-READINESS.md). It lists the current validation, cleanup measurements and deployment prerequisites. The release steps are in [ARCADE-RELEASE-PREPARATION.md](planning/review/ARCADE-RELEASE-PREPARATION.md).
+
+Use `npm ci` for reproducible dependency installation. Generated browser and runtime evidence goes to the git-ignored `.local/evidence` folder. Credentials, local databases and traces are not committed. Run `node scripts/verify-production.mjs` after `npm run build` to check the public identity, notices, privacy boundaries and the initial JavaScript budget.
 
 ## Games Included
 - **Connect Four**
